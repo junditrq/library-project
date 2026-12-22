@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:9.3
+    environment:
+      MYSQL_DATABASE: laravel_db
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3307:3306"
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+
+
