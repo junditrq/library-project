@@ -9,6 +9,7 @@ use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Resources\CategoryResource;
 
 class CategoryController extends Controller
 {
@@ -26,7 +27,7 @@ class CategoryController extends Controller
             ->get();
 
         return response()->json([
-            'data' => $categories,
+            'data' => CategoryResource::collection($categories)
         ]);
     }
 
@@ -55,7 +56,7 @@ class CategoryController extends Controller
 
         return response()->json([
             'message' => 'Category created successfully',
-            'data' => $category,
+            'data' => CategoryResource::make($category)
         ], 201);
     }
 }

@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use App\Http\Resources\CartItemResource;
+use App\Http\Resources\OrderResource;
 
 class CartController extends Controller
 {
@@ -31,7 +33,7 @@ class CartController extends Controller
 
         return response()->json([
             'data' => [
-                'items' => $items,
+                'items' => CartItemResource::collection($items),
                 'items_count' => $items->sum('quantity'),
                 'total_price' => number_format($totalPrice, 2, '.', ''),
             ],
@@ -81,7 +83,7 @@ class CartController extends Controller
 
         return response()->json([
             'message' => 'Book added to cart successfully',
-            'data' => $cartItem->load(['book.translations']),
+            'data' => CartItemResource::make($cartItem->load(['book.translations'])),
         ], $existingItem ? 200 : 201);
     }
 
@@ -115,7 +117,7 @@ class CartController extends Controller
 
         return response()->json([
             'message' => 'Cart item updated successfully',
-            'data' => $cartItem->fresh(['book.translations']),
+            'data' => CartItemResource::make($cartItem->fresh(['book.translations'])),
         ]);
     }
 
@@ -207,7 +209,7 @@ class CartController extends Controller
 
         return response()->json([
             'message' => 'Order created from cart successfully',
-            'data' => $order,
+            'data' => OrderResource::make($order),
         ], 201);
     }
 }

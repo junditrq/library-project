@@ -9,6 +9,7 @@ use App\Models\Book;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Resources\BookResource;
 
 class BookController extends Controller
 {
@@ -36,7 +37,7 @@ class BookController extends Controller
             ->get();
 
         return response()->json([
-            'data' => $books,
+            'data' => BookResource::collection($books)
         ]);
     }
 
@@ -46,7 +47,7 @@ class BookController extends Controller
         $book->load(['translations', 'category.translations']);
 
         return response()->json([
-            'data' => $book,
+            'data' => BookResource::make($book)
         ]);
     }
 
@@ -81,7 +82,7 @@ class BookController extends Controller
 
         return response()->json([
             'message' => 'Book created successfully',
-            'data' => $book,
+            'data' => BookResource::make($book)
         ], 201);
     }
 }

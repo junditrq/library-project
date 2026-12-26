@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use App\Models\BorrowOrderItem;
+use App\Http\Resources\OrderResource;
 
 class OrderController extends Controller
 {
@@ -29,7 +30,7 @@ class OrderController extends Controller
         $orders = $query->latest()->get();
 
         return response()->json([
-            'data' => $orders,
+            'data' => OrderResource::collection($orders),
         ]);
     }
 
@@ -46,7 +47,7 @@ class OrderController extends Controller
         $order->load(['borrower', 'items.book.translations']);
 
         return response()->json([
-            'data' => $order,
+            'data' => OrderResource::make($order),
         ]);
     }
 
@@ -94,7 +95,7 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => 'Order created successfully',
-            'data' => $order,
+            'data' => OrderResource::make($order),
         ], 201);
     }
 
@@ -119,7 +120,6 @@ class OrderController extends Controller
         }
 
         DB::transaction(function () use ($order, $newStatus) {
-            // خصم الكمية الأوتوماتيكي عند انتقال الطلب إلى "تم الإرسال"
             if ($newStatus === OrderStatus::Sent) {
                 $order->load('items');
 
@@ -143,7 +143,7 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => 'Order status updated successfully',
-            'data' => $order->fresh(['borrower', 'items.book.translations']),
+            'data' => OrderResource::make($order->fresh(['borrower', 'items.book.translations'])),
         ]);
     }
 
@@ -165,7 +165,7 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => 'Payment status updated successfully',
-            'data' => $order->fresh(['borrower', 'items.book.translations']),
+            'data' => OrderResource::make($order->fresh(['borrower', 'items.book.translations'])),
         ]);
     }
     public function returnItem(Request $request, BorrowOrder $order, BorrowOrderItem $item): JsonResponse
@@ -206,7 +206,7 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => 'Book returned and stock restored successfully',
-            'data' => $order->fresh(['borrower', 'items.book.translations']),
+            'data' => OrderResource::make($order->fresh(['borrower', 'items.book.translations'])),
         ]);
     }
 }
