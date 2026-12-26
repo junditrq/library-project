@@ -168,4 +168,45 @@ class OrderController extends Controller
             'data' => $order->fresh(['borrower', 'items.book.translations']),
         ]);
     }
+    public function returnItem(Request $request, BorrowOrder $order, BorrowOrderItem $item): JsonResponse
+    {
+        if ($request->user()->role !== UserRole::Owner) {
+            return response()->json([
+                'message' => 'Forbidden. Only the library owner can mark items as returned.',
+            ], 403);
+        }
+
+        if ($item->order_id !== $order->id) {
+            return response()->json([
+                'message' => 'This item does not belong to the specified order.',
+            ], 404);
+        }
+
+        if (! in_array($order->status, [OrderStatus::Sent, OrderStatus::Received], true)) {
+            return response()->json([
+                'message' => 'Only items from sent or received orders can be returned.',
+            ], 422);
+        }
+
+        DB::transaction(function () use ($item) {
+            $lockedItem = BorrowOrderItem::lockForUpdate()->findOrFail($item->id);
+
+            if ($lockedItem->returned_at !== null) {
+                throw ValidationException::withMessages([
+                    'item' => ['This book item has already been returned.'],
+                ]);
+            }
+
+            $book = Book::lockForUpdate()->findOrFail($lockedItem->book_id);
+            $book->increment('available_quantity', $lockedItem->quantity);
+
+            $lockedItem->returned_at = now();
+            $lockedItem->save();
+        });
+
+        return response()->json([
+            'message' => 'Book returned and stock restored successfully',
+            'data' => $order->fresh(['borrower', 'items.book.translations']),
+        ]);
+    }
 }
