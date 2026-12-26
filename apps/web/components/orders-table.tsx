@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import {
   BanknoteIcon,
   EllipsisIcon,
-  EyeIcon,
   PackageCheckIcon,
   SendIcon,
 } from "lucide-react";
@@ -17,6 +16,7 @@ import {
   updateOrderStatusAction,
   updatePaymentStatusAction,
 } from "@/actions/orders";
+import { ClickableTableRow } from "@/components/clickable-table-row";
 import { OrderDetailsDialog } from "@/components/order-details-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -187,111 +187,118 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
                 </TableCell>
               </TableRow>
             ) : (
-              orders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="font-medium">
-                    {order.borrowerName}
-                  </TableCell>
-                  <TableCell>{formatCreatedAt(order.createdAt)}</TableCell>
-                  <TableCell className="max-w-56 whitespace-normal">
-                    {order.deliveryAddress}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={STATUS_BADGE_VARIANTS[order.status]}>
-                      {t(STATUS_LABEL_KEYS[order.status])}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={PAYMENT_BADGE_VARIANTS[order.paymentStatus]}
-                    >
-                      {t(PAYMENT_STATUS_LABEL_KEYS[order.paymentStatus])}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="outline">
-                      {t(PAYMENT_METHOD_LABEL_KEYS[order.paymentMethod])}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <span dir="ltr" className="tabular-nums">
-                      {`${order.returnedBooks}/${order.totalBooks}`}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    {order.isOverdue ? (
-                      <Badge variant="warning">{t("overdue")}</Badge>
-                    ) : null}
-                  </TableCell>
-                  <TableCell className="text-end">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        render={
-                          <Button
-                            variant="ghost"
-                            size="icon-sm"
-                            aria-label={t("actions.menu")}
-                            title={t("actions.menu")}
-                            disabled={isMutating}
-                          />
-                        }
+              orders.map((order) => {
+                const hasActions =
+                  order.status === "pending" ||
+                  order.status === "sent" ||
+                  order.paymentStatus === "unpaid";
+
+                return (
+                  <ClickableTableRow
+                    key={order.id}
+                    label={t("actions.openDetails", { id: order.id })}
+                    onActivate={() => setSelectedOrderId(order.id)}
+                  >
+                    <TableCell className="font-medium">
+                      {order.borrowerName}
+                    </TableCell>
+                    <TableCell>{formatCreatedAt(order.createdAt)}</TableCell>
+                    <TableCell className="max-w-56 whitespace-normal">
+                      {order.deliveryAddress}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={STATUS_BADGE_VARIANTS[order.status]}>
+                        {t(STATUS_LABEL_KEYS[order.status])}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={PAYMENT_BADGE_VARIANTS[order.paymentStatus]}
                       >
-                        <EllipsisIcon />
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => setSelectedOrderId(order.id)}
-                        >
-                          <EyeIcon />
-                          {t("actions.viewDetails")}
-                        </DropdownMenuItem>
-                        {order.status === "pending" && (
-                          <DropdownMenuItem
-                            disabled={isMutating}
-                            onClick={() =>
-                              updateStatus({
-                                orderId: order.id,
-                                status: "sent",
-                              })
+                        {t(PAYMENT_STATUS_LABEL_KEYS[order.paymentStatus])}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">
+                        {t(PAYMENT_METHOD_LABEL_KEYS[order.paymentMethod])}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <span dir="ltr" className="tabular-nums">
+                        {`${order.returnedBooks}/${order.totalBooks}`}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      {order.isOverdue ? (
+                        <Badge variant="warning">{t("overdue")}</Badge>
+                      ) : null}
+                    </TableCell>
+                    <TableCell className="text-end">
+                      {hasActions ? (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger
+                            render={
+                              <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                aria-label={t("actions.menu")}
+                                title={t("actions.menu")}
+                                disabled={isMutating}
+                              />
                             }
                           >
-                            <SendIcon />
-                            {t("actions.markSent")}
-                          </DropdownMenuItem>
-                        )}
-                        {order.status === "sent" && (
-                          <DropdownMenuItem
-                            disabled={isMutating}
-                            onClick={() =>
-                              updateStatus({
-                                orderId: order.id,
-                                status: "received",
-                              })
-                            }
-                          >
-                            <PackageCheckIcon />
-                            {t("actions.markReceived")}
-                          </DropdownMenuItem>
-                        )}
-                        {order.paymentStatus === "unpaid" && (
-                          <DropdownMenuItem
-                            disabled={isMutating}
-                            onClick={() =>
-                              updatePayment({
-                                orderId: order.id,
-                                paymentStatus: "paid",
-                              })
-                            }
-                          >
-                            <BanknoteIcon />
-                            {t("actions.markPaid")}
-                          </DropdownMenuItem>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))
+                            <EllipsisIcon />
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            {order.status === "pending" && (
+                              <DropdownMenuItem
+                                disabled={isMutating}
+                                onClick={() =>
+                                  updateStatus({
+                                    orderId: order.id,
+                                    status: "sent",
+                                  })
+                                }
+                              >
+                                <SendIcon />
+                                {t("actions.markSent")}
+                              </DropdownMenuItem>
+                            )}
+                            {order.status === "sent" && (
+                              <DropdownMenuItem
+                                disabled={isMutating}
+                                onClick={() =>
+                                  updateStatus({
+                                    orderId: order.id,
+                                    status: "received",
+                                  })
+                                }
+                              >
+                                <PackageCheckIcon />
+                                {t("actions.markReceived")}
+                              </DropdownMenuItem>
+                            )}
+                            {order.paymentStatus === "unpaid" && (
+                              <DropdownMenuItem
+                                disabled={isMutating}
+                                onClick={() =>
+                                  updatePayment({
+                                    orderId: order.id,
+                                    paymentStatus: "paid",
+                                  })
+                                }
+                              >
+                                <BanknoteIcon />
+                                {t("actions.markPaid")}
+                              </DropdownMenuItem>
+                            )}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      ) : null}
+                    </TableCell>
+                  </ClickableTableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>

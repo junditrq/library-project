@@ -11,7 +11,10 @@ import type {
   PaymentMethod,
   PaymentStatus,
 } from "@/lib/schemas/orders";
+import type { BookListFilters } from "@/lib/schemas/books";
 import { getMe } from "@/lib/services/auth";
+import { listBooks } from "@/lib/services/books";
+import { listCategories } from "@/lib/services/categories";
 import { listOrders } from "@/lib/services/orders";
 
 export type SessionUser = {
@@ -39,6 +42,22 @@ export type Order = {
   returnedBooks: number;
   totalBooks: number;
   items: OrderItem[];
+};
+
+export type Category = {
+  id: string;
+  name: string | null;
+};
+
+export type Book = {
+  id: string;
+  categoryId: string;
+  title: string | null;
+  authorName: string | null;
+  description: string | null;
+  categoryName: string | null;
+  availableQuantity: number;
+  price: string;
 };
 
 function formatLocalDate(date: Date) {
@@ -119,4 +138,33 @@ export const getOrders = async (): Promise<Order[]> => {
       })),
     };
   });
+};
+
+export const getBooks = async (filters: BookListFilters): Promise<Book[]> => {
+  await verifySession();
+  const books = await listBooks({
+    search: filters.search?.trim() || undefined,
+    categoryId: filters.categoryId?.trim() || undefined,
+  });
+
+  return books.map((book) => ({
+    id: String(book.id),
+    categoryId: String(book.category_id),
+    title: book.title,
+    authorName: book.author_name,
+    description: book.description,
+    categoryName: book.category?.name ?? null,
+    availableQuantity: book.available_quantity,
+    price: book.price,
+  }));
+};
+
+export const getCategories = async (): Promise<Category[]> => {
+  await verifySession();
+  const categories = await listCategories();
+
+  return categories.map((category) => ({
+    id: String(category.id),
+    name: category.name,
+  }));
 };

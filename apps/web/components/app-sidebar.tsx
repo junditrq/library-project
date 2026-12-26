@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ClipboardListIcon, LibraryIcon } from "lucide-react";
+import { BookOpenIcon, ClipboardListIcon, LibraryIcon } from "lucide-react";
 
 import { LogoutButton } from "@/components/logout-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -20,15 +21,14 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-export function AppSidebar({
-  user,
-}: {
-  user: { id: string; name: string };
-}) {
+export function AppSidebar({ user }: { user: { id: string; name: string } }) {
   const tCommon = useTranslations("Common");
   const tNav = useTranslations("Nav");
   const direction = useDirection();
+  const pathname = usePathname();
   const side = direction === "rtl" ? "right" : "left";
+  const isOrdersActive = pathname === "/";
+  const isBooksActive = pathname === "/books" || pathname.startsWith("/books/");
 
   return (
     <Sidebar
@@ -51,11 +51,21 @@ export function AppSidebar({
               <SidebarMenuItem>
                 <SidebarMenuButton
                   render={<Link href="/" />}
-                  isActive
+                  isActive={isOrdersActive}
                   tooltip={tNav("orders")}
                 >
                   <ClipboardListIcon />
                   <span>{tNav("orders")}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  render={<Link href="/books" />}
+                  isActive={isBooksActive}
+                  tooltip={tNav("books")}
+                >
+                  <BookOpenIcon />
+                  <span>{tNav("books")}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -51,14 +52,16 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>
-            <DirectionProvider direction={direction}>
-              <TooltipProvider>{children}</TooltipProvider>
-              <Toaster dir={direction} />
-            </DirectionProvider>
-          </ThemeProvider>
-        </NextIntlClientProvider>
+        <NuqsAdapter>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <ThemeProvider>
+              <DirectionProvider direction={direction}>
+                <TooltipProvider>{children}</TooltipProvider>
+                <Toaster dir={direction} />
+              </DirectionProvider>
+            </ThemeProvider>
+          </NextIntlClientProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );

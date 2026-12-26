@@ -21,6 +21,7 @@
   "Nav": {
     "navigation": "التنقل",
     "orders": "طلبات الاستعارة",
+    "books": "الكتب",
     "toggleSidebar": "تبديل الشريط الجانبي",
     "sidebarTitle": "لوحة تحكم المكتبة",
     "sidebarDescription": "التنقل الرئيسي"
@@ -72,7 +73,7 @@
     },
     "actions": {
       "menu": "إجراءات الطلب",
-      "viewDetails": "عرض التفاصيل",
+      "openDetails": "عرض تفاصيل الطلب رقم {id}",
       "markSent": "تحديد كمرسل",
       "markReceived": "تحديد كمستلم",
       "markPaid": "تحديد كمدفوع"
@@ -111,6 +112,99 @@
     },
     "errors": {
       "notEnoughStock": "المخزون غير كافٍ لتحديد الطلب كمرسل.",
+      "tooManyAttempts": "محاولات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
+      "serverUnreachable": "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.",
+      "unexpected": "حدث خطأ ما. حاول مرة أخرى."
+    }
+  },
+  "Books": {
+    "title": "الكتب",
+    "description": "تصفّح فهرس المكتبة وأضف كتبًا جديدة.",
+    "addBook": "إضافة كتاب",
+    "empty": "لا توجد كتب.",
+    "untitledBook": "كتاب بدون عنوان",
+    "unknownAuthor": "مؤلف غير معروف",
+    "uncategorized": "غير مصنف",
+    "columns": {
+      "title": "العنوان",
+      "author": "المؤلف",
+      "category": "التصنيف",
+      "quantity": "الكمية",
+      "price": "السعر"
+    },
+    "actions": {
+      "openDetails": "عرض تفاصيل {title}"
+    },
+    "filters": {
+      "label": "تصفية الكتب",
+      "search": "بحث",
+      "searchPlaceholder": "ابحث بالعنوان أو المؤلف أو التصنيف",
+      "category": "التصنيف",
+      "allCategories": "كل التصنيفات",
+      "updating": "جارٍ تحديث النتائج..."
+    },
+    "form": {
+      "heading": "إضافة كتاب",
+      "description": "أدخل بيانات الكتاب باللغتين العربية والإنجليزية.",
+      "category": "التصنيف",
+      "categoryPlaceholder": "اختر تصنيفًا",
+      "quantity": "الكمية",
+      "quantityPlaceholder": "0",
+      "price": "السعر",
+      "pricePlaceholder": "0.00",
+      "languages": {
+        "ar": "العربية",
+        "en": "English"
+      },
+      "tabsLabel": "لغة الكتاب",
+      "translations": {
+        "ar": {
+          "title": "العنوان",
+          "author": "المؤلف",
+          "descriptionOptional": "الوصف (اختياري)",
+          "titlePlaceholder": "أدخل العنوان",
+          "authorPlaceholder": "أدخل اسم المؤلف",
+          "descriptionPlaceholder": "أدخل وصفًا"
+        },
+        "en": {
+          "title": "Title",
+          "author": "Author",
+          "descriptionOptional": "Description (optional)",
+          "titlePlaceholder": "Enter the title",
+          "authorPlaceholder": "Enter the author",
+          "descriptionPlaceholder": "Enter a description"
+        }
+      },
+      "hasErrors": "تحتوي هذه اللغة على أخطاء",
+      "cancel": "إلغاء",
+      "submit": "إضافة الكتاب",
+      "submitting": "جارٍ إضافة الكتاب...",
+      "validation": {
+        "categoryRequired": "اختر تصنيفًا.",
+        "quantityInvalid": "أدخل عددًا صحيحًا أكبر من أو يساوي 0.",
+        "priceInvalid": "أدخل سعرًا أكبر من أو يساوي 0 مع منزلتين عشريتين كحد أقصى.",
+        "titleRequired": "أدخل العنوان.",
+        "titleTooLong": "يجب ألا يتجاوز العنوان 255 حرفًا.",
+        "authorRequired": "أدخل اسم المؤلف.",
+        "authorTooLong": "يجب ألا يتجاوز اسم المؤلف 255 حرفًا."
+      }
+    },
+    "details": {
+      "title": "تفاصيل الكتاب",
+      "subtitle": "معلومات كاملة عن هذا الكتاب.",
+      "titleLabel": "العنوان",
+      "author": "المؤلف",
+      "category": "التصنيف",
+      "quantity": "الكمية",
+      "price": "السعر",
+      "description": "الوصف",
+      "noDescription": "لا يوجد وصف."
+    },
+    "toasts": {
+      "created": "تمت إضافة الكتاب."
+    },
+    "errors": {
+      "title": "تعذّرت إضافة الكتاب",
       "tooManyAttempts": "محاولات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
       "serverUnreachable": "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.",
       "unexpected": "حدث خطأ ما. حاول مرة أخرى."
