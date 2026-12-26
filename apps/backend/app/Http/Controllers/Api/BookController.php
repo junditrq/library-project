@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
 {
-    // عرض الكتب + فلترة حسب التصنيف أو التوفر + البحث (بالعنوان أو المؤلف أو اسم التصنيف)
+
     public function index(Request $request): JsonResponse
     {
         $categoryId = $request->query('category_id');
@@ -40,7 +40,7 @@ class BookController extends Controller
         ]);
     }
 
-    // عرض تفاصيل كتاب محدد بالـ id
+
     public function show(Book $book): JsonResponse
     {
         $book->load(['translations', 'category.translations']);
@@ -50,7 +50,6 @@ class BookController extends Controller
         ]);
     }
 
-    // إضافة كتاب جديد بترجمتيه عربي وإنجليزي (لصاحب المكتبة فقط)
     public function store(StoreBookRequest $request): JsonResponse
     {
         if ($request->user()->role !== UserRole::Owner) {

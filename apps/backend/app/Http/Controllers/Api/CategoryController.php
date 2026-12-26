@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
-    // عرض كل التصنيفات + البحث عن تصنيف محدد (?search=...)
     public function index(Request $request): JsonResponse
     {
         $search = $request->query('search');
@@ -31,7 +30,6 @@ class CategoryController extends Controller
         ]);
     }
 
-    // إضافة تصنيف جديد بترجمتيه عربي وإنجليزي (لصاحب المكتبة فقط)
     public function store(StoreCategoryRequest $request): JsonResponse
     {
         if ($request->user()->role !== UserRole::Owner) {
