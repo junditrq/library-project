@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['order_id', 'book_id', 'quantity', 'return_date', 'returned_at'])]
-class BorrowOrderItem extends Model
+#[Fillable(['order_id', 'book_id', 'quantity', 'return_date', 'unit_price', 'returned_at'])] class BorrowOrderItem extends Model
 {
     /**
      * Get the attributes that should be cast.
