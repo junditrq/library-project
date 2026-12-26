@@ -1,0 +1,6 @@
+export type ActionErrorCode =
+  | "INVALID_CREDENTIALS"
+  | "NOT_OWNER"
+  | "TOO_MANY_ATTEMPTS"
+  | "SERVER_UNREACHABLE"
+  | "UNEXPECTED";

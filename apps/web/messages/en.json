@@ -1,0 +1,66 @@
+{
+  "Common": {
+    "appName": "Library Dashboard",
+    "close": "Close"
+  },
+  "Metadata": {
+    "title": "Library Dashboard",
+    "description": "Manage the library from one place."
+  },
+  "Theme": {
+    "toggle": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Language": {
+    "label": "Change language",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "Nav": {
+    "navigation": "Navigation",
+    "orders": "Orders",
+    "toggleSidebar": "Toggle sidebar",
+    "sidebarTitle": "Library Dashboard",
+    "sidebarDescription": "Main navigation"
+  },
+  "Auth": {
+    "title": "Sign in",
+    "description": "Sign in with the owner account to manage the library.",
+    "phone": "Phone number",
+    "phonePlaceholder": "09xxxxxxxx",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "logout": "Sign out",
+    "loggingOut": "Signing out...",
+    "errorTitle": "Couldn't sign in",
+    "validation": {
+      "phone": "Enter a 10-digit phone number.",
+      "password": "Password must be at least 8 characters."
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect phone number or password.",
+      "notOwner": "This account doesn't have owner access.",
+      "tooManyAttempts": "Too many attempts. Please wait and try again.",
+      "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Dashboard": {
+    "title": "Welcome, {name}",
+    "description": "Use the sidebar to manage the library."
+  },
+  "Unauthorized": {
+    "title": "Sign in required",
+    "description": "Your session is missing or has expired. Sign in to continue.",
+    "login": "Go to sign in"
+  },
+  "Forbidden": {
+    "title": "Access denied",
+    "description": "This area is only available to the library owner account.",
+    "login": "Sign in with another account"
+  }
+}
