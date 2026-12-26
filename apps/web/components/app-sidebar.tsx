@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { BookOpenIcon, ClipboardListIcon, LibraryIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  ClipboardListIcon,
+  LibraryIcon,
+  TagsIcon,
+} from "lucide-react";
 
 import { LogoutButton } from "@/components/logout-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -29,6 +34,8 @@ export function AppSidebar({ user }: { user: { id: string; name: string } }) {
   const side = direction === "rtl" ? "right" : "left";
   const isOrdersActive = pathname === "/";
   const isBooksActive = pathname === "/books" || pathname.startsWith("/books/");
+  const isCategoriesActive =
+    pathname === "/categories" || pathname.startsWith("/categories/");
 
   return (
     <Sidebar
@@ -66,6 +73,16 @@ export function AppSidebar({ user }: { user: { id: string; name: string } }) {
                 >
                   <BookOpenIcon />
                   <span>{tNav("books")}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  render={<Link href="/categories" />}
+                  isActive={isCategoriesActive}
+                  tooltip={tNav("categories")}
+                >
+                  <TagsIcon />
+                  <span>{tNav("categories")}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

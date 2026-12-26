@@ -22,6 +22,7 @@
     "navigation": "التنقل",
     "orders": "طلبات الاستعارة",
     "books": "الكتب",
+    "categories": "التصنيفات",
     "toggleSidebar": "تبديل الشريط الجانبي",
     "sidebarTitle": "لوحة تحكم المكتبة",
     "sidebarDescription": "التنقل الرئيسي"
@@ -207,6 +208,50 @@
       "title": "تعذّرت إضافة الكتاب",
       "tooManyAttempts": "محاولات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
       "serverUnreachable": "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.",
+      "unexpected": "حدث خطأ ما. حاول مرة أخرى."
+    }
+  },
+  "Categories": {
+    "title": "التصنيفات",
+    "description": "تصفّح التصنيفات وأضف تصنيفات جديدة.",
+    "addCategory": "إضافة تصنيف",
+    "empty": "لا توجد تصنيفات.",
+    "unnamed": "تصنيف بدون اسم",
+    "columns": {
+      "name": "الاسم"
+    },
+    "filters": {
+      "label": "تصفية التصنيفات",
+      "search": "بحث",
+      "searchPlaceholder": "ابحث باسم التصنيف",
+      "updating": "جارٍ تحديث النتائج..."
+    },
+    "form": {
+      "heading": "إضافة تصنيف",
+      "description": "أدخل اسم التصنيف باللغتين العربية والإنجليزية.",
+      "translations": {
+        "ar": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم التصنيف"
+        },
+        "en": {
+          "name": "Name",
+          "namePlaceholder": "Enter the category name"
+        }
+      },
+      "cancel": "إلغاء",
+      "submit": "إضافة التصنيف",
+      "submitting": "جارٍ إضافة التصنيف...",
+      "validation": {
+        "nameRequired": "أدخل اسم التصنيف.",
+        "nameTooLong": "يجب ألا يتجاوز اسم التصنيف 150 حرفًا."
+      }
+    },
+    "toasts": {
+      "created": "تمت إضافة التصنيف."
+    },
+    "errors": {
+      "title": "تعذّرت إضافة التصنيف",
       "unexpected": "حدث خطأ ما. حاول مرة أخرى."
     }
   },

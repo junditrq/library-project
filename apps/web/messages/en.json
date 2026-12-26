@@ -22,6 +22,7 @@
     "navigation": "Navigation",
     "orders": "Orders",
     "books": "Books",
+    "categories": "Categories",
     "toggleSidebar": "Toggle sidebar",
     "sidebarTitle": "Library Dashboard",
     "sidebarDescription": "Main navigation"
@@ -207,6 +208,50 @@
       "title": "Couldn't add book",
       "tooManyAttempts": "Too many attempts. Please wait and try again.",
       "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Categories": {
+    "title": "Categories",
+    "description": "Browse categories and add new ones.",
+    "addCategory": "Add category",
+    "empty": "No categories found.",
+    "unnamed": "Unnamed category",
+    "columns": {
+      "name": "Name"
+    },
+    "filters": {
+      "label": "Filter categories",
+      "search": "Search",
+      "searchPlaceholder": "Search by category name",
+      "updating": "Updating results..."
+    },
+    "form": {
+      "heading": "Add category",
+      "description": "Enter the category name in both Arabic and English.",
+      "translations": {
+        "ar": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم التصنيف"
+        },
+        "en": {
+          "name": "Name",
+          "namePlaceholder": "Enter the category name"
+        }
+      },
+      "cancel": "Cancel",
+      "submit": "Add category",
+      "submitting": "Adding category...",
+      "validation": {
+        "nameRequired": "Enter the category name.",
+        "nameTooLong": "Category name must be 150 characters or fewer."
+      }
+    },
+    "toasts": {
+      "created": "Category added."
+    },
+    "errors": {
+      "title": "Couldn't add category",
       "unexpected": "Something went wrong. Please try again."
     }
   },

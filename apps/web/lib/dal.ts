@@ -12,6 +12,7 @@ import type {
   PaymentStatus,
 } from "@/lib/schemas/orders";
 import type { BookListFilters } from "@/lib/schemas/books";
+import type { CategoryListFilters } from "@/lib/schemas/categories";
 import { getMe } from "@/lib/services/auth";
 import { listBooks } from "@/lib/services/books";
 import { listCategories } from "@/lib/services/categories";
@@ -159,9 +160,13 @@ export const getBooks = async (filters: BookListFilters): Promise<Book[]> => {
   }));
 };
 
-export const getCategories = async (): Promise<Category[]> => {
+export const getCategories = async (
+  filters: CategoryListFilters = {},
+): Promise<Category[]> => {
   await verifySession();
-  const categories = await listCategories();
+  const categories = await listCategories({
+    search: filters.search?.trim() || undefined,
+  });
 
   return categories.map((category) => ({
     id: String(category.id),
