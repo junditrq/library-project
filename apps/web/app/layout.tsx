@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 import { DirectionProvider } from "@/components/ui/direction";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { defaultLocale, isLocale, localeDirection } from "@/i18n/config";
@@ -54,6 +55,7 @@ export default async function RootLayout({
           <ThemeProvider>
             <DirectionProvider direction={direction}>
               <TooltipProvider>{children}</TooltipProvider>
+              <Toaster dir={direction} />
             </DirectionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

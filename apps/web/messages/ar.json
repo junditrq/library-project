@@ -53,6 +53,69 @@
     "title": "مرحبًا بعودتك، {name}",
     "description": "استخدم الشريط الجانبي لإدارة المكتبة."
   },
+  "Orders": {
+    "title": "طلبات الاستعارة",
+    "description": "راجع طلبات الاستعارة وحدّث حالتها.",
+    "empty": "لا توجد طلبات استعارة بعد.",
+    "overdue": "متأخر",
+    "untitledBook": "كتاب بدون عنوان",
+    "columns": {
+      "borrower": "المستعير",
+      "date": "التاريخ",
+      "location": "الموقع",
+      "status": "الحالة",
+      "payment": "الدفع",
+      "paymentMethod": "طريقة الدفع",
+      "returnedBooks": "الكتب المُرجَعة",
+      "overdue": "التأخير",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "menu": "إجراءات الطلب",
+      "viewDetails": "عرض التفاصيل",
+      "markSent": "تحديد كمرسل",
+      "markReceived": "تحديد كمستلم",
+      "markPaid": "تحديد كمدفوع"
+    },
+    "statuses": {
+      "pending": "قيد الانتظار",
+      "sent": "مرسل",
+      "received": "مستلم"
+    },
+    "paymentStatuses": {
+      "unpaid": "غير مدفوع",
+      "paid": "مدفوع"
+    },
+    "paymentMethods": {
+      "cash": "نقدًا",
+      "card": "بطاقة"
+    },
+    "details": {
+      "title": "الطلب رقم {id}",
+      "description": "المستعير: {borrower}",
+      "items": "العناصر",
+      "quantity": "الكمية: {quantity}",
+      "returnDate": "تاريخ الإرجاع: {date}",
+      "deliveryAddress": "عنوان التسليم",
+      "paymentMethod": "طريقة الدفع",
+      "markReturned": "تحديد كمُرجَع",
+      "returned": "مُرجَع"
+    },
+    "toasts": {
+      "statusUpdated": "تم تحديث حالة الطلب.",
+      "markedSent": "تم تحديد الطلب كمرسل.",
+      "markedReceived": "تم تحديد الطلب كمستلم.",
+      "paymentUpdated": "تم تحديث حالة الدفع.",
+      "markedPaid": "تم تحديد الدفع كمدفوع.",
+      "itemReturned": "تم تحديد الكتاب كمُرجَع."
+    },
+    "errors": {
+      "notEnoughStock": "المخزون غير كافٍ لتحديد الطلب كمرسل.",
+      "tooManyAttempts": "محاولات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
+      "serverUnreachable": "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم حاول مرة أخرى.",
+      "unexpected": "حدث خطأ ما. حاول مرة أخرى."
+    }
+  },
   "Unauthorized": {
     "title": "يلزم تسجيل الدخول",
     "description": "جلستك غير موجودة أو انتهت صلاحيتها. سجّل الدخول للمتابعة.",

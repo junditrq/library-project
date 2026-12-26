@@ -3,4 +3,5 @@ export type ActionErrorCode =
   | "NOT_OWNER"
   | "TOO_MANY_ATTEMPTS"
   | "SERVER_UNREACHABLE"
+  | "NOT_ENOUGH_STOCK"
   | "UNEXPECTED";

@@ -53,6 +53,69 @@
     "title": "Welcome, {name}",
     "description": "Use the sidebar to manage the library."
   },
+  "Orders": {
+    "title": "Orders",
+    "description": "Review borrowing orders and update their status.",
+    "empty": "No orders yet.",
+    "overdue": "Overdue",
+    "untitledBook": "Untitled book",
+    "columns": {
+      "borrower": "Borrower",
+      "date": "Date",
+      "location": "Location",
+      "status": "Status",
+      "payment": "Payment",
+      "paymentMethod": "Payment method",
+      "returnedBooks": "Returned books",
+      "overdue": "Overdue",
+      "actions": "Actions"
+    },
+    "actions": {
+      "menu": "Order actions",
+      "viewDetails": "View details",
+      "markSent": "Mark as sent",
+      "markReceived": "Mark as received",
+      "markPaid": "Mark as paid"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "paymentStatuses": {
+      "unpaid": "Unpaid",
+      "paid": "Paid"
+    },
+    "paymentMethods": {
+      "cash": "Cash",
+      "card": "Card"
+    },
+    "details": {
+      "title": "Order #{id}",
+      "description": "Borrower: {borrower}",
+      "items": "Items",
+      "quantity": "Quantity: {quantity}",
+      "returnDate": "Return date: {date}",
+      "deliveryAddress": "Delivery address",
+      "paymentMethod": "Payment method",
+      "markReturned": "Mark as returned",
+      "returned": "Returned"
+    },
+    "toasts": {
+      "statusUpdated": "Order status updated.",
+      "markedSent": "Order marked as sent.",
+      "markedReceived": "Order marked as received.",
+      "paymentUpdated": "Payment status updated.",
+      "markedPaid": "Payment marked as paid.",
+      "itemReturned": "Item marked as returned."
+    },
+    "errors": {
+      "notEnoughStock": "Not enough stock to mark this order as sent.",
+      "tooManyAttempts": "Too many attempts. Please wait and try again.",
+      "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
   "Unauthorized": {
     "title": "Sign in required",
     "description": "Your session is missing or has expired. Sign in to continue.",

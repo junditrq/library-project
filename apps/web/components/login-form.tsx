@@ -26,6 +26,7 @@ const LOGIN_ERROR_MESSAGE_KEYS: Record<ActionErrorCode, string> = {
   NOT_OWNER: "errors.notOwner",
   TOO_MANY_ATTEMPTS: "errors.tooManyAttempts",
   SERVER_UNREACHABLE: "errors.serverUnreachable",
+  NOT_ENOUGH_STOCK: "errors.unexpected",
   UNEXPECTED: "errors.unexpected",
 };
 
