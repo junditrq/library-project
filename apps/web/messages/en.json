@@ -1,0 +1,268 @@
+{
+  "Common": {
+    "appName": "Library Dashboard",
+    "close": "Close"
+  },
+  "Metadata": {
+    "title": "Library Dashboard",
+    "description": "Manage the library from one place."
+  },
+  "Theme": {
+    "toggle": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Language": {
+    "label": "Change language",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "Nav": {
+    "navigation": "Navigation",
+    "orders": "Orders",
+    "books": "Books",
+    "categories": "Categories",
+    "toggleSidebar": "Toggle sidebar",
+    "sidebarTitle": "Library Dashboard",
+    "sidebarDescription": "Main navigation"
+  },
+  "Auth": {
+    "title": "Sign in",
+    "description": "Sign in with the owner account to manage the library.",
+    "phone": "Phone number",
+    "phonePlaceholder": "09xxxxxxxx",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "logout": "Sign out",
+    "loggingOut": "Signing out...",
+    "errorTitle": "Couldn't sign in",
+    "validation": {
+      "phone": "Enter a 10-digit phone number.",
+      "password": "Password must be at least 8 characters."
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect phone number or password.",
+      "notOwner": "This account doesn't have owner access.",
+      "tooManyAttempts": "Too many attempts. Please wait and try again.",
+      "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Dashboard": {
+    "title": "Welcome, {name}",
+    "description": "Use the sidebar to manage the library."
+  },
+  "Orders": {
+    "title": "Orders",
+    "description": "Review borrowing orders and update their status.",
+    "empty": "No orders yet.",
+    "overdue": "Overdue",
+    "untitledBook": "Untitled book",
+    "columns": {
+      "borrower": "Borrower",
+      "date": "Date",
+      "location": "Location",
+      "status": "Status",
+      "payment": "Payment",
+      "paymentMethod": "Payment method",
+      "returnedBooks": "Returned books",
+      "overdue": "Overdue",
+      "actions": "Actions"
+    },
+    "actions": {
+      "menu": "Order actions",
+      "openDetails": "View details for order #{id}",
+      "markSent": "Mark as sent",
+      "markReceived": "Mark as received",
+      "markPaid": "Mark as paid"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "paymentStatuses": {
+      "unpaid": "Unpaid",
+      "paid": "Paid"
+    },
+    "paymentMethods": {
+      "cash": "Cash",
+      "card": "Card"
+    },
+    "details": {
+      "title": "Order #{id}",
+      "description": "Borrower: {borrower}",
+      "items": "Items",
+      "quantity": "Quantity: {quantity}",
+      "returnDate": "Return date: {date}",
+      "deliveryAddress": "Delivery address",
+      "paymentMethod": "Payment method",
+      "markReturned": "Mark as returned",
+      "returned": "Returned"
+    },
+    "toasts": {
+      "statusUpdated": "Order status updated.",
+      "markedSent": "Order marked as sent.",
+      "markedReceived": "Order marked as received.",
+      "paymentUpdated": "Payment status updated.",
+      "markedPaid": "Payment marked as paid.",
+      "itemReturned": "Item marked as returned."
+    },
+    "errors": {
+      "notEnoughStock": "Not enough stock to mark this order as sent.",
+      "tooManyAttempts": "Too many attempts. Please wait and try again.",
+      "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Books": {
+    "title": "Books",
+    "description": "Browse the library catalog and add new books.",
+    "addBook": "Add book",
+    "empty": "No books found.",
+    "untitledBook": "Untitled book",
+    "unknownAuthor": "Unknown author",
+    "uncategorized": "Uncategorized",
+    "columns": {
+      "title": "Title",
+      "author": "Author",
+      "category": "Category",
+      "quantity": "Quantity",
+      "price": "Price"
+    },
+    "actions": {
+      "openDetails": "View details for {title}"
+    },
+    "filters": {
+      "label": "Filter books",
+      "search": "Search",
+      "searchPlaceholder": "Search by title, author, or category",
+      "category": "Category",
+      "allCategories": "All categories",
+      "updating": "Updating results..."
+    },
+    "form": {
+      "heading": "Add book",
+      "description": "Enter the book details in both Arabic and English.",
+      "category": "Category",
+      "categoryPlaceholder": "Select a category",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "0",
+      "price": "Price",
+      "pricePlaceholder": "0.00",
+      "languages": {
+        "ar": "العربية",
+        "en": "English"
+      },
+      "tabsLabel": "Book language",
+      "translations": {
+        "ar": {
+          "title": "العنوان",
+          "author": "المؤلف",
+          "descriptionOptional": "الوصف (اختياري)",
+          "titlePlaceholder": "أدخل العنوان",
+          "authorPlaceholder": "أدخل اسم المؤلف",
+          "descriptionPlaceholder": "أدخل وصفًا"
+        },
+        "en": {
+          "title": "Title",
+          "author": "Author",
+          "descriptionOptional": "Description (optional)",
+          "titlePlaceholder": "Enter the title",
+          "authorPlaceholder": "Enter the author",
+          "descriptionPlaceholder": "Enter a description"
+        }
+      },
+      "hasErrors": "This language has errors",
+      "cancel": "Cancel",
+      "submit": "Add book",
+      "submitting": "Adding book...",
+      "validation": {
+        "categoryRequired": "Select a category.",
+        "quantityInvalid": "Enter a whole number of 0 or more.",
+        "priceInvalid": "Enter a price of 0 or more with at most 2 decimal places.",
+        "titleRequired": "Enter the title.",
+        "titleTooLong": "Title must be 255 characters or fewer.",
+        "authorRequired": "Enter the author.",
+        "authorTooLong": "Author must be 255 characters or fewer."
+      }
+    },
+    "details": {
+      "title": "Book details",
+      "subtitle": "Full information for this book.",
+      "titleLabel": "Title",
+      "author": "Author",
+      "category": "Category",
+      "quantity": "Quantity",
+      "price": "Price",
+      "description": "Description",
+      "noDescription": "No description available."
+    },
+    "toasts": {
+      "created": "Book added."
+    },
+    "errors": {
+      "title": "Couldn't add book",
+      "tooManyAttempts": "Too many attempts. Please wait and try again.",
+      "serverUnreachable": "Can't reach the server. Check your connection and try again.",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Categories": {
+    "title": "Categories",
+    "description": "Browse categories and add new ones.",
+    "addCategory": "Add category",
+    "empty": "No categories found.",
+    "unnamed": "Unnamed category",
+    "columns": {
+      "name": "Name"
+    },
+    "filters": {
+      "label": "Filter categories",
+      "search": "Search",
+      "searchPlaceholder": "Search by category name",
+      "updating": "Updating results..."
+    },
+    "form": {
+      "heading": "Add category",
+      "description": "Enter the category name in both Arabic and English.",
+      "translations": {
+        "ar": {
+          "name": "الاسم",
+          "namePlaceholder": "أدخل اسم التصنيف"
+        },
+        "en": {
+          "name": "Name",
+          "namePlaceholder": "Enter the category name"
+        }
+      },
+      "cancel": "Cancel",
+      "submit": "Add category",
+      "submitting": "Adding category...",
+      "validation": {
+        "nameRequired": "Enter the category name.",
+        "nameTooLong": "Category name must be 150 characters or fewer."
+      }
+    },
+    "toasts": {
+      "created": "Category added."
+    },
+    "errors": {
+      "title": "Couldn't add category",
+      "unexpected": "Something went wrong. Please try again."
+    }
+  },
+  "Unauthorized": {
+    "title": "Sign in required",
+    "description": "Your session is missing or has expired. Sign in to continue.",
+    "login": "Go to sign in"
+  },
+  "Forbidden": {
+    "title": "Access denied",
+    "description": "This area is only available to the library owner account.",
+    "login": "Sign in with another account"
+  }
+}
